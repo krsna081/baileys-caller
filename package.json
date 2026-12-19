@@ -1,7 +1,7 @@
 {
   "name": "baileys-caller",
-  "version": "1.0.0",
-  "description": "WhatsApp VoIP calling SDK (Voice, Video, Group Call & Voice Chat) for Baileys.",
+  "version": "1.1.0",
+  "description": "WhatsApp VoIP calling SDK (Voice, Video, Group Call & Voice Chat) for Baileys. Includes ./voip call-manager engine adapted from @rexxhayanasidev/elaina-baileys / baileys-voip (whatsapp-rust WASM).",
   "author": "Krisna Ady S. (krsna081)",
   "type": "module",
   "main": "./dist/index.js",
@@ -10,6 +10,10 @@
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
+    },
+    "./voip": {
+      "import": "./voip/dist/index.js",
+      "types": "./voip/dist/index.d.ts"
     }
   },
   "files": [
@@ -18,19 +22,30 @@
     "assets/wasm/loader.js",
     "assets/wasm/worker-modules.js",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "voip/dist",
+    "voip/pkg",
+    "voip/UPSTREAM-README.md",
+    "voip/DESIGN.md",
+    "CREDITS.md",
+    "scripts/decode-voip-wasm.mjs"
   ],
   "scripts": {
-    "test": "node --check dist/*.js"
+    "test": "node --check dist/*.js && for f in voip/dist/*.js voip/dist/relay/*.js; do node --check \"$f\" || exit 1; done",
+    "prepare": "node scripts/decode-voip-wasm.mjs"
   },
   "dependencies": {
     "@roamhq/wrtc": "^0.10.0"
   },
   "peerDependencies": {
-    "@whiskeysockets/baileys": ">=6.0.0 || ^7.0.0"
+    "@whiskeysockets/baileys": ">=6.0.0 || ^7.0.0",
+    "node-datachannel": ">=0.33.6"
   },
   "peerDependenciesMeta": {
     "@whiskeysockets/baileys": {
+      "optional": true
+    },
+    "node-datachannel": {
       "optional": true
     }
   },

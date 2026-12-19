@@ -53,3 +53,31 @@ const joinedCall = await voipClient.joinGroupCall({
 
 ## License
 MIT
+
+## New in 1.1.0 — `./voip` call-manager engine
+
+```bash
+npm install github:krsna081/baileys-caller node-datachannel
+```
+
+```javascript
+import { createCallManager, createAudioPlayer, createAudioResource, entersState, CallStatus } from 'baileys-caller/voip';
+
+const calls = createCallManager(sock);          // existing Baileys socket
+const player = createAudioPlayer();
+const call = await calls.place('6281234567890@s.whatsapp.net');
+await entersState(call, CallStatus.Active, 45_000);
+call.subscribe(player);
+player.play(createAudioResource('./song.mp3')); // ffmpeg on PATH
+// await call.hangup();
+```
+
+Also: `calls.placeGroupCall(groupJid)`, call links, answering incoming calls,
+video, and receiving the peer's audio (`call.receiver`). Full API reference:
+[`voip/UPSTREAM-README.md`](./voip/UPSTREAM-README.md).
+
+> **Credit:** the `./voip` engine is adapted from
+> [`@rexxhayanasidev/elaina-baileys`](https://github.com/rexxzyid/elaina-baileys)
+> by **RexxHayanasi**, which ports `baileys-voip` 0.1.1 by WhiskeySockets
+> (whatsapp-rust WASM). Only the VoIP tree was taken and adapted to run on a
+> stock Baileys socket — see [`CREDITS.md`](./CREDITS.md). 🙏
